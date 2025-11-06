@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Lookup Pro - Advanced GST Information System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>GST Lookup Pro</span>
+            </div>
+            <div class="nav-stats" id="nav-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="total-searches">0</span>
+                    <span class="stat-label">Searches</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="active-gst">0</span>
+                    <span class="stat-label">Active GST</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1><i class="fas fa-search"></i> Advanced GST Information System</h1>
+            <p>Instantly verify and analyze GST registrations with comprehensive business intelligence</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-card">
+            <div class="card-header">
+                <h2><i class="fas fa-keyboard"></i> GST Number Input</h2>
+                <div class="input-info">
+                    <span class="info-badge"><i class="fas fa-info-circle"></i> Auto-detects single or bulk</span>
+                </div>
+            </div>
+            
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <textarea id="gstin-input" placeholder="Enter GST Number(s):
+
+📍 Single GST: 27AAACR5055K1Z7
+
+📋 Multiple GST (one per line):
+   27AAACR5055K1Z7
+   24AAACR5055K1ZD
+   29AAACR5055K1Z3
+
+✨ Duplicates will be automatically removed" rows="6"></textarea>
+                    <div class="input-actions">
+                        <button class="primary-btn" onclick="fetchGSTDetails()">
+                            <i class="fas fa-search"></i> Analyze GST Data
+                        </button>
+                        <button class="secondary-btn" onclick="clearInput()">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="quick-features">
+                    <div class="feature-item">
+                        <i class="fas fa-bolt"></i>
+                        <span>Instant Verification</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure API</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-download"></i>
+                        <span>Export Ready</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-table"></i>
+                        <span>Table View</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading-section hidden">
+            <div class="loading-card">
+                <div class="loading-animation">
+                    <div class="spinner-modern"></div>
+                    <div class="loading-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <h3>Processing GST Data</h3>
+                <p id="loading-status">Fetching GST details...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="results" class="results-section"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 GST Lookup Pro. Powered by Advanced GST API</p>
+            <div class="footer-links">
+                <span><i class="fas fa-code"></i> Built with Modern Web Technologies</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
